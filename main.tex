@@ -1,0 +1,344 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\usepackage{tikz}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{ink}{HTML}{242424}
+\definecolor{sub}{HTML}{494949}
+\hypersetup{pdftitle={The exponent of the second-cycle gap},pdfauthor={Mack Grenfell},linkcolor=ink,urlcolor=ink,citecolor=ink}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{sub}\small\itshape The exponent of the second-cycle gap}
+\fancyhead[R]{\color{sub}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\HH}{\mathsf{H}}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\dd}{\operatorname{deg}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\N}{\mathcal N}
+\newcommand{\K}[1]{\kappa(#1)}
+\newcommand{\side}[1]{\mathsf{#1}}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.2em}
+\widowpenalty=9000\clubpenalty=9000
+\linespread{1.045}
+\begin{document}
+\thispagestyle{first}
+\begin{center}
+{\fontsize{23}{27}\selectfont The exponent of the second-cycle gap\par}
+\vspace{11pt}
+Mack Grenfell\par
+\vspace{3pt}{\small 22 December 2026\quad\textperiodcentered\quad Preprint}
+\end{center}
+\begin{abstract}
+A Hamilton cycle in a graph of order $n$ and minimum degree at least three has a different cycle missing at most $n^{1/2+O(1/\log\log n)}$ vertices. Together with the square-root construction this determines the limiting exponent. The proof finds repeated patterns of chords on ordered intervals. Within each pattern, two paths with the same local orders leave a pairing of exposed ends. Arranging the copies in opposite orders at selected intervals turns the pairing into a single cycle. We find the copies by applying the entropy method of Gishboliner and Li to walks.
+\end{abstract}
+
+\section{The gap}
+Let $C$ be a Hamilton cycle in a simple graph $G$ on $n$ vertices. Define
+\[
+ g(G,C)= n-\max_{D\ne C}|V(D)|,\qquad
+ f(n)=\max_{G,C}g(G,C),
+\]
+where $D$ ranges over simple cycles distinguished by undirected edge sets and the second maximum requires $\delta(G)\ge3$. In particular a second Hamilton cycle gives gap zero. We use binary logarithms.
+
+\begin{theorem}\label{main}
+For all sufficiently large $n$,
+\[
+ (1/\sqrt3-o(1))\sqrt n\ \le\ f(n)\
+ \le\ \sqrt n\,2^{O(\log n/\log\log n)}.
+\]
+Consequently $\displaystyle\lim_{n\to\infty}\log f(n)/\log n=1/2$.
+\end{theorem}
+
+Gir\~ao, Kittipassorn and Narayanan \cite{GKN} proved $f(n)=O(n^{4/5})$ and conjectured a constant bound. Wang, Yang, Yu and Zheng \cite{WYYZ} obtained $O(n^{2/3})$. Grenfell \cite[Theorem~1]{Lower} gives the lower bound above by realizing gap $s$ whenever $s\ge2$ and $n\ge\max\{45,(s+1)(3s+8)\}$. The question whether $f(n)/\sqrt n$ stays bounded remains open in this argument.
+
+The upper bound uses two properties of chords, the edges outside $C$. If few vertex-disjoint crossing pairs can be packed, a parity argument gives the desired cycle. We give the details in Section~\ref{small}. With many pairs, the following statement supplies the cycle directly. Its hypothesis concerns the number of distinct pairs of blocks, and its conclusion controls the number of blocks where vertices are lost.
+
+\section{Switching on a circle}\label{circle}
+Partition a circle into $h$ consecutive blocks. Consider a matching of chords with distinct end blocks and at most one chord per pair of blocks. Its \emph{block graph} has the blocks as vertices. At each vertex the incidences are ordered by their positions in the block, in a fixed direction round the circle.
+
+A selection of chords using exactly two ends in every block it meets has a natural switch. In each used block delete the arc from the first selected end to the second and drop the interior vertices of that arc. Add the selected chords. The retained arcs and chords form a union of cycles. We require this union to be one cycle.
+
+\begin{theorem}[Block theorem]\label{block}
+There is an absolute constant $c$ such that, for all sufficiently large $h$, a block graph with at least
+\[
+                         h\,2^{c\log h/\log\log h}
+\]
+edges admits a nonempty switch giving one cycle and using $O((\log\log h)^2)$ blocks.
+\end{theorem}
+
+The statement is combinatorial. The blocks can have very different sizes, and all unselected chord ends are ignored. In particular one may first discard any edges of the block graph. We start by constructing the switch from paths.
+
+\subsection{Two paths give an exposed pairing}
+
+Take disjoint intervals of blocks $J_0,\ldots,J_s$ in any circular order. Suppose two paths $P,Q$ of the block graph go from the same vertex of $J_0$ to the same vertex of $J_s$, each visiting one block in each $J_i$ in index order. Assume $s\ge2$, the paths have no common interior block, and at each interior index they agree on whether their incoming or outgoing incidence comes first.
+
+Select their $2s$ chords. In each selected block call the first end left and the second right. Within each $J_i$ join each right end to the next left end if there is one in $J_i$, along the retained arc. This leaves two exposed ends $L_i,R_i$ at each interval. At an interior index there are two selected blocks and one such join. At either terminal index there is just one block and no join.
+
+\begin{lemma}\label{pair}
+These chords and joins form paths pairing the exposed ends. Call their matching $M$. Adding a temporary link $L_iR_i$ at each interval gives a single circuit on the $2(s+1)$ exposed ends.
+\end{lemma}
+\begin{proof}
+At an interior index the join links the incoming incidence of one path to the outgoing incidence of the other. Direct both paths towards $J_s$. The joins respect that direction, so there is no closed component. After the temporary links are added, the other incoming and outgoing incidences at each interior index are also joined across the two paths. Thus there are two strands running the whole length from $J_0$ to $J_s$. The links at $J_0$ and $J_s$ join these strands at both ends, giving one circuit.
+\end{proof}
+
+\subsection{Making the switch connected}
+
+Set $p=s+1$. Orient the circuit of Lemma~\ref{pair}. At index $i$ give the sign $+$ if the matching edge arrives at $R_i$ and $-$ if it arrives at $L_i$. Each index has one arrival and one departure. The matching sends the departure at $i$ to the arrival at $\rho(i)$ for a permutation $\rho$ consisting of one $p$-cycle.
+
+\begin{lemma}[Repetition]\label{repeat}
+Suppose there are $p$ copies of the configuration of Lemma~\ref{pair} with the same matching $M$ and all their intervals disjoint. For each index the $p$ intervals form a group consecutive among the selected intervals, ordered by increasing copy number for sign $+$ and decreasing copy number for sign $-$. Then switching on all the selected chords gives one cycle.
+\end{lemma}
+\begin{proof}
+Within each group the retained arcs connect the arrival of copy $j$ to the departure of copy $j+1$ for $1\le j<p$. For sign $+$ this join runs from $R_i$ to $L_i$ forward along the circle. For sign $-$ it runs from $L_i$ to $R_i$ backward along the circle. From the departure in copy 1 of group $i$, follow the matching through the copies. The arrival in copy $p$ is in group $\rho^p(i)=i$. The two outer ends of each group have thus been linked to each other. All matching edges occur exactly once in these $p$ paths, since at each step the current group is a permutation of the starting group. There is no remaining circuit. The retained arcs between successive groups now complete one cycle.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.53cm,y=.81cm,font=\small,>=stealth,line cap=round]
+\foreach \x/\s/\lab in {0/+/{0},1/-/{1},2/+/{2},3/-/{3}} {
+\node at (\x,1.0) {$\lab^{\s}$};
+\foreach \y in {0,-1,-2,-3,-4} {
+  \fill[ink] (\x,\y) circle (1.45pt);
+}
+}
+\foreach \y in {0,-1,-2,-3} {
+ \foreach \x in {0,1,2} {
+ \pgfmathtruncatemacro{\start}{mod(\x+\y+8,4)}
+ \ifnum\start=0\draw[->,line width=1.1pt,shorten >=2pt] (\x,\y)--(\x+1,\y-1);
+ \else\draw[->,sub!45,line width=.46pt,shorten >=2pt] (\x,\y)--(\x+1,\y-1);\fi
+ }
+ \draw[->,sub!45,line width=.46pt,shorten >=2pt] (3,\y).. controls (3.68,\y-.46) and (-.68,\y-.54)..(0,\y-1);
+}
+\draw[->,ink,line width=1.1pt,shorten >=2pt] (3,-3)..controls (3.68,-3.46) and (-.68,-3.54)..(0,-4);
+\foreach \y/\t in {0/{Departures},-1/{After copy 1},-2/{After copy 2},-3/{After copy 3},-4/{Arrivals}} {
+\node[anchor=east,sub] at (-.48,\y) {\t};}
+\node[anchor=west,align=left] at (4.02,-1.3) {Along the circle};
+\node[anchor=west] at (4.02,-2.0) {$+\quad 1\ \ 2\ \ 3\ \ 4$};
+\node[anchor=west] at (4.02,-2.72) {$-\quad 4\ \ 3\ \ 2\ \ 1$};
+\end{tikzpicture}
+\caption{Four copies for $\rho=(0\,1\,2\,3)$. Each interior dot represents the join from one copy to the next. The heavy line traces the path returning to group 0. The columns follow $\rho$, irrespective of the groups' order on the circle.}
+\label{diagram}
+\end{figure}
+
+\subsection{How many choices suffice?}
+
+Fix $k$ and put $q=k+1$. Suppose each of $q$ successive path positions is assigned its own interval of blocks, with these intervals disjoint. Let $H$ bound the total number of blocks in the intervals. Each interval contains $R$ disjoint subintervals numbered in increasing order, allowing empty entries. A vector in $[R]^q$ chooses one per position. Call the vector rich if more than $2^k H^2$ walks of length $k$ visit its subintervals in sequence. All these walks are paths by disjointness.
+
+\begin{lemma}\label{grid}
+If $R\ge 2^{9k}$, $k$ is sufficiently large and at least a third of the vectors are rich, there is a switch as in Theorem~\ref{block} using at most $2k(k+1)$ blocks.
+\end{lemma}
+\begin{proof}
+For each rich vector take two distinct paths with equal endpoints and the same $k-1$ bits of internal incidence order, possible by counting. Between two consecutive positions of agreement choose a portion where they differ. Simplicity of the block graph makes its length $s$ at least two. This is the situation of Lemma~\ref{pair} on $p=s+1$ positions.
+
+Record the first and last positions of this portion, the internal incidence bits, which path has the earlier block at each internal position, and the order of the two incidences at each end. These data determine $M$. There are at most $q^2 4^k$ records. One record holds for at least $R^q/(3q^2 4^k)$ vectors. Fix its orientation and signs as above, giving unused positions sign $+$.
+
+Partition $[R]^q$ into lines in the direction of this sign vector, taking unit steps in every coordinate. At most $qR^{q-1}$ lines occur, since a first point has some coordinate on its starting face. On some line at least $R/(3q^3 4^k)\ge q$ vectors have the fixed record. Use $p$ in line order. Their subintervals have exactly the order in Lemma~\ref{repeat}. Each copy uses $2s$ blocks, as required.
+\end{proof}
+
+\section{Finding many walks in ordered intervals}\label{walks}
+
+We adapt the neighbourhood partitions and entropy argument of Gishboliner and Li \cite[Section~4]{GL}. We need many walks with the same sequence of interval labels. The additional point is to use the early cuts of each regular set, so the graph obtained after fixing the cuts retains large degrees.
+
+For an integer $H$ sufficiently large set
+\[
+ z=\log H,\qquad k=\K H:=\lfloor (\log z)/100\rfloor,\qquad
+ q=k+1,\qquad r=2^{10k}.
+\]
+In this section $o(1)$ refers to $H\to\infty$. Both $\K H$ and $r$ tend to infinity.
+
+\begin{proposition}\label{walk}
+Let $F$ be a simple bipartite graph with two ordered parts of size at most $H$ each and at least $H\,2^{20z/k}$ edges. There are $r$ ordered disjoint intervals on each side such that at least half the words in $[r]^q$ describe more than $2^kH^2$ walks. A walk starts on the first side, alternates sides for $k$ steps, and visits the intervals specified by the successive letters.
+\end{proposition}
+
+We use Shannon entropy $\HH$, measured in bits. For a finite random variable with probabilities $p_i$ it equals $\sum_i p_i\log(1/p_i)$, ignoring zero terms. Conditional entropy is the average under the conditioning variables. We use the chain rule, the fact that conditioning reduces entropy on average, and the bound $\log m$ for at most $m$ possible values. We also use the following elementary consequence. If a law on $m$ points has entropy $\log m-o(1)$, every event has probability within $o(1)$ of its uniform probability, even for growing $m$. Indeed for an event of probability $u$ and uniform proportion $v$, conditioning on its indicator bounds the entropy deficit below by
+\[
+ u\log(u/v)+(1-u)\log((1-u)/(1-v))\ \ge\ 2(u-v)^2.
+\]
+For $0<v<1$ the expression on the left has value and derivative zero at $u=v$ and second derivative at least $4$. The boundary cases follow directly or by continuity.
+
+\subsection{The ordered sets}
+
+Let $\ell=\lceil\sqrt z\rceil$ and $d=2^\ell$. Embed each side in order in the leaves of a complete ordered $d$-ary tree of depth $\ell$, possible since $d^\ell\ge H$. A \emph{cut} at one node partitions its children into $r$ consecutive nonempty groups, giving ordered intervals of descendant leaves. A regular set of depth zero is a singleton. A regular set of depth $K\ge1$ is a union of $r$ regular sets of depth $K-1$, one in each part of a cut. It has $r^K$ points. The witnessing cuts form an $r$-ary tree, with $r^{a-1}$ cuts at level $a$. A node of the original leaf tree may be used by several cuts. Fixing these witnesses gives each point an address in $[r]^K$.
+
+\begin{lemma}[{\cite[Lemma~4.4]{GL}}]\label{regular}
+A set of at least $(2r)^{\ell+K}$ leaves contains a regular set of depth $K$.
+\end{lemma}
+\begin{proof}
+Induct on $\ell+K$. The statement is clear when either parameter is zero. Otherwise put $a=(2r)^{\ell+K-1}$. A root child containing at least $a$ points suffices by induction on $\ell$. If no such child exists, group children from the left until a group contains at least $a$ points. Repeat for $r-1$ groups. Each has fewer than $2a$ points, so the remaining children also contain at least $a$. Apply induction on $K$ to each group in the original tree.
+\end{proof}
+
+\subsection{Fixing cuts without losing the choices}
+
+Write
+\[
+ K=\left\lceil\frac{12z}{k\log r}\right\rceil,\qquad
+ A=\lfloor K/4\rfloor,\qquad D=2^{4z/k},\qquad
+ B=1+\ell d^{\,r-1}.
+\]
+We will use
+\begin{equation}\label{sizes}
+ (2r)^{\ell+K}\le 2^{14z/k},\qquad
+ \log B=O(z^{3/5}),\qquad
+ A=\Theta(z/k^2),\qquad
+ r^{K-A}\ge2^{9z/k}.
+\end{equation}
+For the first estimate, $(\ell+K)(1+\log r)=(12+o(1))z/k$. The second follows from $r\le z^{1/10}$, and the other two follow from the definitions.
+
+At each vertex greedily take disjoint regular sets of depth $K$ from its neighbourhood, fixing their cuts. Lemma~\ref{regular} leaves fewer than $(2r)^{\ell+K}$ exceptional neighbours. Take a uniform edge $xy$ of $F$, with $x$ in the first part. At $y$ let $\X_a$ be the $a$th cut leading to $x$ in its regular set, and at $x$ let $\Y_b$ be the $b$th cut leading to $y$. Use a dummy symbol on an exceptional incidence. For either side the chance of a dummy is at most
+\[
+       \eta:=H(2r)^{\ell+K}/|E(F)|\le 2^{-6z/k}.
+\]
+Write $I_a,J_b$ for the part numbers of $x,y$ in these cuts, using 1 in the dummy case. For fixed $a,b$ colour an edge by $c_{a,b}=(\X_a,\Y_b)$.
+
+\begin{lemma}\label{colour}
+For some $1\le a,b\le A$ and one colour with two real cuts, the graph $F'$ of that colour has the following properties. For a uniform edge $xy$ of $F'$ write $I,J$ for its two part numbers.
+\begin{align}
+  (\log r-\HH(I\mid y))+(\log r-\HH(J\mid x))&=o(1/k), \label{entropy}\\
+ \Pp(\dd_{F'}x<D)+\Pp(\dd_{F'}y<D)&=o(1/k).\label{degree}
+\end{align}
+\end{lemma}
+\begin{proof}
+First consider the uniform edge of $F$. Given $y$, the cut $\Y_b$ has at most $B$ possibilities, since the node is an ancestor of $y$ and there are at most $d^{r-1}$ ways to divide its children. Let $S$ be the regular set at $y$ containing $x$, or a dummy. Given $y,S$ with $S$ real, the address $\pi$ of $x$ is uniform on $[r]^K$. Use the all-ones address for a dummy. For each $a$, knowing $y,S,\pi_1,\ldots,\pi_{a-1}$ determines $\X_a$, and $I_a=\pi_a$.
+
+Fix $b$. By conditioning and the chain rule,
+\begin{align*}
+ \sum_{a=1}^A \HH(I_a\mid y,c_{a,b})
+ &\ge\sum_{a=1}^A \HH(\pi_a\mid y,S,\pi_1,\ldots,\pi_{a-1},\Y_b)\\
+ &=\HH(\pi_1,\ldots,\pi_A\mid y,S,\Y_b)\\
+ &\ge (1-\eta)A\log r-\log B.
+\end{align*}
+The same holds with the sides exchanged and $a$ fixed. Thus for independent uniform $a,b\in[A]$ and a colour sampled by a uniform edge, the mean of the two entropy deficits added together is at most $2\eta\log r+2(\log B)/A=o(1/k)$.
+
+For fixed $a,b$, at any $y$ the number of colours with $\X_a$ real is at most
+\[
+             \dd_F(y)\,r^{-K} r^{a-1} B.
+\]
+Indeed each regular set has only $r^{a-1}$ prefixes at the relevant level. Fewer than $D$ edges at $y$ belong to any one colour in which its degree is below $D$. Summing over $y$ shows that the probability of a real colour and low degree there is at most $D B r^{A-K}=o(1/k)$ by \eqref{sizes}. The other endpoint satisfies the same estimate. The probability of two real cuts is at least $1-2\eta$. Averaging the four nonnegative quantities together over those colours and indices gives the conclusion.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{walk}]
+Use the graph $F'$ and cuts of Lemma~\ref{colour}. Intersect their parts with the respective ordered vertex sets. Empty parts can be kept as empty intervals in the count. Start a walk by choosing a uniform edge from the first side to the second, and at each subsequent step use a uniform incident edge in $F'$. At each step the current vertex has probability proportional to its degree, so each traversed edge is marginally uniform in its prescribed direction.
+
+Write $U_0,\ldots,U_k$ for the vertices and $W_0,\ldots,W_k$ for their part numbers. The first letter has entropy at least $\HH(I\mid y)$. For $j\ge1$,
+\[
+ \HH(W_j\mid W_0,\ldots,W_{j-1})
+ \ \ge\ \HH(W_j\mid U_0,\ldots,U_{j-1})
+ \ =\ \HH(W_j\mid U_{j-1}).
+\]
+The equality also holds at $j=1$. By \eqref{entropy} and uniformity of each edge the word has entropy at least $q\log r-o(1)$. Moreover, by \eqref{degree} the chance of visiting any vertex of degree below $D$ at an interior time is $o(1)$.
+
+If at least half the words described at most $2^k H^2$ walks, their probability would be at least $1/2-o(1)$. Yet among walks with all interior degrees at least $D$, each walk has probability at most $D^{-(k-1)}$. The total in question is bounded by
+\[
+    r^q\,2^k H^2\,D^{-(k-1)}
+      =2^{\,O(k^2)+2z-4z(k-1)/k}=o(1).
+\]
+This proves the proposition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{block}]
+Linearly order the $h$ blocks by cutting the circle between two of them. Recursively divide into consecutive halves as equally as possible, and charge each edge to the first split separating its ends. The total of all parent sizes is at most $h\lceil\log h\rceil$. In particular if the initial number of edges is at least $h\,2^{24\log h/\K h}$, some parent of size $H$ has at least $H\,2^{23\log h/\K h}$ edges between its halves. Thus $H\ge 2^{23\log h/\K h}$, so $\K H/\K h=1+o(1)$. We may apply Proposition~\ref{walk} to these two halves with $k=\K H$.
+
+Divide the $r$ intervals on each side into $2^k$ consecutive groups of $R=2^{9k}$ intervals. A uniform word puts two positions on the same side into the same group with probability at most $\binom{q}{2}2^{-k}=o(1)$. Since at least half the words have the required multiplicity, there is a fixed assignment of disjoint groups to the positions in which at least a third of the $R^q$ words have this multiplicity. The assigned groups are nonempty since a rich word uses them. Take their hulls as the position intervals in Lemma~\ref{grid}. All selected subintervals inherit the order on the circle. The switch uses at most $2k(k+1)$ blocks.
+\end{proof}
+
+\section{Few disjoint crossings}\label{small}
+
+For completeness we give the parity reduction used here. It follows the small-packing case of \cite{WYYZ}, building on \cite{GKN} and the Hamilton cycle parity arguments of \cite{Thomason,Thomassen}. Our constants are immaterial. Two chords \emph{cross} if their four ends alternate.
+
+\begin{lemma}\label{parity}
+Let $\varnothing\ne X\subsetneq V(C)$, and for each vertex outside $X$ choose a chord to $X$. Contract each maximal run of $X$ on $C$ to a point, keeping parallel edges distinct. In the resulting graph there is a cycle through all vertices which uses a chosen chord and keeps all edges of $C-X$. Here a pair of parallel edges counts as a cycle in the contracted graph.
+\end{lemma}
+\begin{proof}
+There are $t$ contracted points alternating with $t$ paths of $C-X$, including possible singletons. Keep only the cycle edges and the chosen chords at the ends of these paths. When $t=1$, replace one attachment edge by the chord at the same path end. For $t\ge2$ fix a contracted point $x$ and one incident cycle edge $e$. Consider spanning paths starting at $x$ with $e$ and traversing every path of $C-X$ intact.
+
+Each such path ends at a path end $w$ outside $X$, since the contracted points and intact paths alternate. Exactly two unused edges at $w$ go to contracted points. For a nonsingleton the third edge is internal, and for a singleton one of its three incident edges (two cycle edges and one chosen chord) is in the spanning path. Each unused edge $wz$ with $z\ne x$ gives a rotation. Append $wz$ and delete the edge out of $z$ towards $w$ on the spanning path. Reversing the final portion gives another path of the required form and the deleted edge gives the inverse rotation. Even exchanging parallel edges at a singleton changes the path, as we distinguish edges. Thus the total number of rotations over all paths is even.
+
+The unused edges to $x$ therefore also total an even number. They count exactly the spanning cycles through $e$ keeping all internal path edges, since deleting the other edge at $x$ recovers the spanning path. The contracted original cycle is one of them. Another must use a chosen chord.
+\end{proof}
+
+\begin{proposition}\label{packing}
+Suppose the chords of $C$ form a spanning forest of stars with no isolated vertices. Let $P$ be a nonempty vertex set such that all chords avoiding $P$ are pairwise noncrossing. Then
+\[
+                        g(G,C)\le 6|P|+15\sqrt n.
+\]
+\end{proposition}
+\begin{proof}
+We may assume $g(G,C)>\sqrt n$. Draw the chords avoiding $P$ inside the circle and call their set $F$. If $P$ is the whole vertex set the conclusion is immediate. When $F$ is empty, use Lemma~\ref{parity} with $X=P$ and lift each contracted point along the subpath between its attachments. At most $|P|$ vertices are missed.
+
+Suppose now $F$ is nonempty. The faces inside the circle form a tree $T$ under adjacency across a chord in $F$, since adding a chord splits one face in two. Each leaf face has a boundary arc on $C$ with at least $g(G,C)$ interior vertices, by taking its chord and the complementary arc. These interiors are disjoint. Hence the number $b$ of leaves is at most $\sqrt n$, and the sum of the degrees of faces of degree at least three is at most $3b$ by the tree degree formula.
+
+For each nontrivial component of the graph of $F$ choose either its centre or all its leaves, naming an arbitrary endpoint the centre for a single edge. Let $X$ consist of $P$ and all chosen vertices. Every vertex outside $X$ has a chord to $X$. A vertex incident with $F$ has its opposite star part available, and all other vertices outside $P$ have a chord to $P$. Also $X$ is proper since $F$ is nonempty.
+
+Call a cycle edge bad if both ends are in $X$, except when the ends are leaves of the same star of $F$ chosen on its leaf side. We show how to make at most $6|P|+15b$ edges bad.
+
+\paragraph{Initial choices.}
+Join two stars when a face of degree two is bounded by a chord of each. This relation gives a disjoint union of paths. Indeed, the chords of one star form a path of edges of $T$ in their order around the centre. Replace each such path by a new star node connected to all faces of that path. This gives a connected graph with one fewer edge than vertices, hence a tree. Each degree-two face between distinct stars joins the ends of their two paths, so suppressing just these face nodes in the star--face incidence tree and keeping only the resulting star--star edges gives a forest of maximum degree two.
+
+Choose sides successively along these paths so that at a degree-two face between distinct stars the chosen ends of its two chords lie on opposite boundary arcs. Each chord has exactly one chosen end, so this determines the next choice from the preceding one. No bad edge avoiding $P$ can initially occur in such a face.
+
+\paragraph{Changing choices.}
+While a leaf of a star chosen on its leaf side lies on a bad edge, switch that star to its centre. No star switches twice. Edges of $C$ touching $P$ number at most $2|P|$. In a face of degree at least three the number of boundary arcs is at most its degree. Each can contain at most one bad edge avoiding $P$, since an interior vertex of an arc is incident with no chord of $F$. Thus at most $3b$ such edges can occur, with at most $6b$ possible star ends. A leaf face gives none. In a degree-two face between two chords of one star, the only possible edge avoiding $P$ with both ends selected joins two leaves of that star and is exempt.
+
+In a degree-two face between distinct stars, a bad edge avoiding $P$ is possible only if exactly one star has switched. At most one such edge occurs per face. Group switched stars into maximal intervals on the paths of the initial choices. The first star to switch in each interval could not have been triggered across a degree-two face between distinct stars, as that would require an adjacent star to have switched earlier. It was triggered either next to $P$ or at a face of degree at least three. There are therefore at most $2|P|+6b$ intervals. Each has at most two boundary edges in the paths. The final number of bad edges is at most
+\[
+                2|P|+3b+2(2|P|+6b)=6|P|+15b.
+\]
+
+\paragraph{Lifting.}
+Use Lemma~\ref{parity}. A run containing a chosen leaf now consists entirely of leaves of that one star. Any chosen chord from outside $X$ reaching this run comes from its centre, which chose just one chord. Indeed, any further chord at a designated leaf of a single-edge star in $F$ must hit $P\subseteq X$. Hence at least one of the two attachments of the run is a cycle edge. If the other is a chord, reattach it at the far end of the run to cover the run in full. A run containing no chosen leaf lifts along the subpath between the two attachment vertices, possibly just one vertex. Its loss is at most the number of its internal edges, all bad. The lift is a simple cycle using a chord. Even if the contracted cycle has just two edges, the lift has length at least three by simplicity of $G$.
+\end{proof}
+
+\section{Proof of the upper bound}
+
+Delete chords with both ends of degree at least four while possible. This preserves minimum degree three and can only increase the gap. Every remaining chord has an endpoint of chord degree one. Thus the remaining chords form a spanning forest of stars without isolated vertices.
+
+Choose a maximum family of $u$ crossing pairs with all $4u$ endpoints distinct. There is at least one pair, since noncrossing chords alone leave a vertex with no chord in a leaf face. The endpoints meet every crossing pair. Proposition~\ref{packing} gives
+\begin{equation}\label{few}
+                  g(G,C)\le 24u+15\sqrt n .
+\end{equation}
+
+Partition $C$ into $h=\lceil\sqrt n\rceil$ consecutive blocks of size at most $h$. Consider the matching of $2u$ chords. A single chord in a block gives gap at most $h$ by keeping its complementary arc. Two crossing chords between the same blocks give gap at most $2h$ by switching on their two pairs of ends. We may assume neither case occurs. All chords between the same two blocks then occur in reverse order at those blocks. Call them a bundle.
+
+We claim that unless the gap is at most $4h$, each of the $u$ crossing pairs has a chord that is first or last in its bundle. Suppose neither chord is extreme. If four blocks are involved, choose a second chord from each bundle. If three blocks $A,B,D$ are involved, name the common block $A$ and take $A,B,D$ in cyclic order. The $AB$ chord comes before the $AD$ chord in $A$ by crossing. Choose an earlier $AB$ chord and a later $AD$ chord there.
+
+In both cases the eight selected ends form four successive groups of two, each in one block, with opposite groups connected in reverse order. Delete the four arcs within the groups and use the four chords. From the left end of group $i$ the chord leads to the right end of group $i+2$, then the retained arc to the left end of group $i+3$, modulo four. This visits all groups in one cycle, as claimed.
+
+Let $m$ be the number of bundles. We have $u\le2m$ in the remaining case, since the crossing pairs are disjoint. Keep one chord per bundle. If $m$ meets the threshold of Theorem~\ref{block}, the switch there loses at most $O(h(\log\log h)^2)$ vertices. Otherwise \eqref{few} gives a gap at most
+\[
+                   48h\,2^{c\log h/\log\log h}+15\sqrt n .
+\]
+Both bounds imply Theorem~\ref{main}. \hfill$\square$
+
+\paragraph{Scope.}
+The argument finds the exponent of $f(n)$. Closing the remaining factor would require further information. In particular a block graph of large girth need not admit any switch on a bounded number of blocks, since a nonempty switch with two ends in each used block contains a cycle of the block graph.
+
+\paragraph{Provenance.}
+OpenAI Codex developed this paper for Mack Grenfell, drawing on earlier project notes on interval switches, the noncrossing reduction and ordered paths. The construction is from \cite{Lower}. The argument in Section~\ref{walks} adapts \cite{GL}. Gemini Neon reviewed a preliminary proof and a draft of the manuscript. The proof is written mathematics, with no computational hypothesis. No human verification or peer review is claimed.
+
+\begin{thebibliography}{9}\small
+\bibitem{GKN} A. Gir\~ao, T. Kittipassorn and B. Narayanan,
+\href{https://arxiv.org/abs/1709.04895}{Long cycles in Hamiltonian graphs},
+\emph{Israel J. Math.} \textbf{229} (2019), 269--285.
+\bibitem{GL} L. Gishboliner and X. Li,
+\href{https://arxiv.org/abs/2609.20726v3}{Extremal numbers of acyclic matrices},
+arXiv:2609.20726v3 (2026).
+\bibitem{Lower} M. Grenfell,
+\href{https://hexagonmath.org/abs/2612.05627v1}{A square-root gap between the two longest cycles},
+Hexagon 2612.05627 (2026), manuscript version 2.
+\bibitem{Thomason} A. G. Thomason, Hamiltonian cycles and uniquely edge colourable graphs,
+\emph{Ann. Discrete Math.} \textbf{3} (1978), 259--268.
+\bibitem{Thomassen} C. Thomassen, Independent dominating sets and a second Hamiltonian cycle in regular graphs,
+\emph{J. Combin. Theory Ser. B} \textbf{72} (1998), 104--109.
+\bibitem{WYYZ} X. Wang, J. Yang, G. Yu and R. Zheng,
+\href{https://arxiv.org/abs/2607.01738}{A note on long nontrivial cycle in Hamiltonian graphs},
+arXiv:2607.01738 (2026).
+\end{thebibliography}
+\end{document}

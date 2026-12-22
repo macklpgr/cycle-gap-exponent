@@ -1,0 +1,4 @@
+'Repetition.append' does not depend on any axioms
+'Repetition.cancel' depends on axioms: [propext]
+'Repetition.coverage' depends on axioms: [propext]
+'Repetition.outer' does not depend on any axioms
