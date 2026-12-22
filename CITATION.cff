@@ -1,11 +1,15 @@
 cff-version: 1.2.0
-message: "Please cite the preprint and identify the version of the accompanying checks."
+message: >-
+  Please cite version 2 of the preprint and checks. Mack Grenfell directed the
+  work. OpenAI Codex developed the upper bound, wrote the paper and prepared the
+  checks. Lean checks parts of Lemmas 3 to 5. Python tests finite cases. No
+  human mathematical verification, peer review or priority is claimed.
 title: "The exponent of the second-cycle gap"
 authors:
   - family-names: Grenfell
     given-names: Mack
     orcid: "https://orcid.org/0009-0009-6690-5121"
-version: "1"
+version: "2"
 date-released: "2026-12-22"
 repository-code: "https://github.com/macklpgr/cycle-gap-exponent"
-url: "https://github.com/macklpgr/cycle-gap-exponent/releases/tag/v1"
+url: "https://github.com/macklpgr/cycle-gap-exponent/releases/tag/v2"

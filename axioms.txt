@@ -1,4 +1,10 @@
 'Repetition.append' does not depend on any axioms
+'Repetition.cube' depends on axioms: [propext, Quot.sound]
+'Repetition.factor' depends on axioms: [propext]
+'Repetition.repeatBound' depends on axioms: [propext, Quot.sound]
 'Repetition.cancel' depends on axioms: [propext]
 'Repetition.coverage' depends on axioms: [propext]
 'Repetition.outer' does not depend on any axioms
+'Middle.passage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.constants' does not depend on any axioms
+'Grid.twoBranches' depends on axioms: [propext]

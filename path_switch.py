@@ -1,4 +1,7 @@
-"""Independent check of Lemmas 3 and 4 on actual uncontracted circles.
+"""Regression test of the v1 special case of repetition on full circles.
+
+Here each path position forms a separate interval. This is a test of
+the physical joins, independent of the v2 middle-position grouping.
 
 No matching or permutation is computed. A forward strand starts on path
 0 and changes path at every interior position. Its incoming path at i is
@@ -32,7 +35,7 @@ def check(s, bits, rng):
     p = s + 1
     order = list(range(p))
     rng.shuffle(order)
-    # A cycle with nonempty gaps both inside and between the blocks.
+    # Vary the lengths of the arcs inside and between blocks.
     # Record actual vertex numbers, deleted arcs and matching edges.
     n = 0
     first_end = {}
@@ -89,7 +92,7 @@ def main(max_s=8):
     total = Counter()
     for s in range(2, max_s+1):
         for bits in product(range(2), repeat=2*s):
-            used = check(s, bits, rng)
+            check(s, bits, rng)
             total[s] += 1
         print('length', s, ':', total[s], 'circles verified', flush=True)
     print('total:', sum(total.values()))

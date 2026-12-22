@@ -1,3 +1,6 @@
+Python 3.10.9
+
+$ python3 -B path_switch.py
 length 2 : 16 circles verified
 length 3 : 64 circles verified
 length 4 : 256 circles verified
@@ -6,9 +9,36 @@ length 6 : 4096 circles verified
 length 7 : 16384 circles verified
 length 8 : 65536 circles verified
 total: 87376
-1 1 matchings, maximum copies 1
-2 3 matchings, maximum copies 2
-3 15 matchings, maximum copies 3
-4 105 matchings, maximum copies 4
-5 945 matchings, maximum copies 6
-6 10395 matchings, maximum copies 6
+
+$ python3 -B replicas.py
+1 intervals, 1 matchings, maximum copies 1
+2 intervals, 3 matchings, maximum copies 2
+3 intervals, 15 matchings, maximum copies 3
+4 intervals, 105 matchings, maximum copies 4
+5 intervals, 945 matchings, maximum copies 6
+6 intervals, 10395 matchings, maximum copies 9
+Matchings checked: 11464
+Ordered compositions: 511, maximum copies 27
+
+$ python3 -B midpoint.py
+Record bound: 58574367. Rejected fraction at most 243/1024.
+Length 2, 48 cases, up to 3 groups
+Length 3, 128 cases, up to 4 groups
+Length 4, 320 cases, up to 5 groups
+Length 5, 768 cases, up to 6 groups
+Length 6, 1792 cases, up to 7 groups
+Length 7, 4096 cases, up to 8 groups
+Length 8, 9216 cases, up to 9 groups
+Length 9, 20480 cases, up to 9 groups
+Length 10, 45056 cases, up to 9 groups
+Total: 81904 collisions
+Mixed repetitions: 70072, including 52014 with unequal lengths
+
+$ python3 -B transport.py
+All 511 nonempty 3 by 3 edge sets, fixed two-label partitions
+inputs: 520
+directions: 4190
+discarded high: 25
+discarded low: 10
+words: 8434
+low cost: 196
